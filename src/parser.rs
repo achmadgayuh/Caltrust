@@ -28,7 +28,7 @@ impl Parser {
         let result = self.parse_expr()?;
 
         if let Some(unexpected) = self.peek() {
-            return Err(format!("Unexpected token: {:?}", unexpected));
+            return Err(format!("Unexpected token: '{}'", unexpected));
         }
 
         Ok(result)
@@ -126,7 +126,7 @@ impl Parser {
                     _ => Err("Missing closing parenthesis ')'".to_string()),
                 }
             }
-            Some(tok) => Err(format!("Expected number or '(', found {:?}", tok)),
+            Some(tok) => Err(format!("Expected number or '(', found '{}'", tok)),
             None => Err("Unexpected end of expression".to_string()),
         }
     }
@@ -160,6 +160,6 @@ mod tests {
         assert!(eval_str("10 / 0").is_err());
         assert!(eval_str("10 % 0").is_err());
         assert!(eval_str("(10 + 5").is_err());
-        assert!(eval_str("10 20").is_err());
+        assert_eq!(eval_str("10 20").unwrap_err(), "Unexpected token: '20'");
     }
 }

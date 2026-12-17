@@ -5,13 +5,14 @@ A fast, zero-dependency command-line calculator written in Rust.
 ## Features
 - **Zero Dependencies:** Built purely with the Rust standard library (`std`) for instant startup and tiny binary size.
 - **Custom Recursive Descent Parser:** Full support for operator precedence (PEMDAS/BODMAS), right-associative exponentiation (`^`), unary signs (`+`/`-`), and parentheses.
-- **Clean Output:** Automatically formats whole numbers without trailing `.0` and trims unnecessary decimal zeros.
+- **Clean Output:** Automatically formats whole numbers without trailing `.0`, trims unnecessary decimal zeros, and switches to scientific notation for extreme values.
+- **Pipeline Ready:** Supports reading expressions directly from standard input (`stdin`).
 
 ## Installation
 
 ### From Source (Cargo)
 ```bash
-git clone https://github.com/achmadgayuh/Caltrust.git
+git clone https://github.com
 cd Caltrust
 cargo install --path .
 ```
@@ -27,6 +28,9 @@ caltrust "(10 + 5) / 2"
 
 caltrust 2 ^ 3 ^ 2
 # 512
+
+echo "25000 * 3" | caltrust
+# 75000
 ```
 
 ### Shell Tip (Avoid `*` Wildcard Expansion)
